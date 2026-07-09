@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocchi the Rock! - 귀여운 인정욕구 몬스터</title>
+    <style>
+        body {
+            background-color: #120b14;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+        #game-wrapper {
+            position: relative;
+            width: 420px;
+            height: 680px;
+            /* 봇치 짱의 러블리 핑크 감성 배경 */
+            background: linear-gradient(180deg, #4a1525 0%, #22081c 60%, #0c020d 100%);
+            border: 4px solid #ff99cc;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 153, 204, 0.5);
+            overflow: hidden;
+        }
+
+        /* ================= 💖 초귀여운 댕댕이 인정욕구 몬스터 💖 ================= */
+        #boss-monster-container {
+            position: absolute;
+            top: 125px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 160px;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: cuteFloat 2s infinite alternate ease-in-out;
+            transition: transform 0.15s ease;
+        }
+
+        /* 말랑말랑 댕댕이 몸체 */
+        .cute-body {
+            width: 110px;
+            height: 100px;
+            background: #ffb3d9;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            border: 3px solid #ff66b2;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        /* 귀여운 처진 귀 */
+        .cute-ear {
+            position: absolute;
+            top: -5px;
+            width: 25px;
+            height: 45px;
+            background: #ff80bf;
+            border: 3px solid #ff66b2;
+            border-radius: 50%;
+        }
+        .ear-l { left: -10px; transform: rotate(-20deg); }
+        .ear-r { right: -10px; transform: rotate(20deg); }
+
+        /* 초롱초롱한 눈망울 (좋아요를 갈구함) */
+        .cute-eye {
+            position: absolute;
+            top: 35px;
+            width: 16px;
+            height: 22px;
+            background: #222;
+            border-radius: 50%;
+        }
+        .cute-eye::before { /* 눈망울 반짝임 */
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px;
+            width: 6px; height: 6px;
+            background: #fff;
+            border-radius: 50%;
+        }
+        .eye-l { left: 25px; }
+        .eye-r { right: 25px; }
+
+        /* 발그레 홍조 */
+        .cute-blush {
+            position: absolute;
+            top: 55px;
+            width: 14px;
+            height: 8px;
+            background: rgba(255, 51, 153, 0.4);
+            border-radius: 50%;
+        }
+        .blush-l { left: 15px; }
+        .blush-r { right: 15px; }
+
+        /* ㅅ 모양의 하찮고 귀여운 고양이 입 */
+        .cute-mouth {
+            position: absolute;
+            top: 52px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        /* 흔들리는 하트 모양 꼬리 */
+        .cute-tail {
+            position: absolute;
+            bottom: 10px;
+            right: -20px;
+            font-size: 26px;
+            animation: tailWag 0.3s infinite alternate ease-in-out;
+            transform-origin: left bottom;
+        }
+
+        @keyframes cuteFloat {
+            0% { transform: translateX(-50%) translateY(0px); }
+            100% { transform: translateX(-50%) translateY(-12px); }
+        }
+        @keyframes tailWag {
+            0% { transform: rotate(-15deg); }
+            100% { transform: rotate(25deg); }
+        }
+
+
+        /* ================= 📦 망고 상자 속에 숨은 봇치 📦 ================= */
+        #bocchi-character {
+            position: absolute;
+            bottom: 110px;
+            right: 25px;
+            width: 75px;
+            height: 90px;
+            z-index: 2;
+            transition: transform 0.2s;
+        }
+        /* 완숙 망고 상자 */
+        .mango-box {
+            width: 65px;
+            height: 50px;
+            background: #ffcc00;
+            border: 3px solid #cc9900;
+            border-radius: 6px;
+            position: absolute;
+            bottom: 0;
+            text-align: center;
+            font-size: 11px;
+            color: #664d00;
+            font-weight: bold;
+            line-height: 44px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            z-index: 3;
+        }
+        /* 상자 위로 삐져나온 봇치 머리 */
+        .bocchi-head {
+            width: 45px;
+            height: 40px;
+            background: #ffb3d9;
+            border-radius: 15px 15px 0 0;
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            border: 2.5px solid #ff66b2;
+            border-bottom: none;
+            z-index: 2;
+            transition: top 0.2s;
+            animation: bocchiShive 0.05s infinite alternate;
+        }
+        /* 주사위 머리핀 */
+        .bocchi-head::before {
+            content: '';
+            position: absolute;
+            top: 5px; left: 2px;
+            width: 8px; height: 8px;
+            background: #ffd700;
+            box-shadow: 7px 0 0 #00ffff;
+        }
+        /* 겁먹은 눈 */
+        .bocchi-eyes {
+            position: absolute;
+            top: 18px; left: 8px; right: 8px;
+            display: flex; justify-content: space-between;
+        }
+        .bocchi-eyes::before, .bocchi-eyes::after {
+            content: '•';
+            font-size: 16px;
+            color: #333;
+            line-height: 0;
+        }
+
+        @keyframes bocchiShive {
+            0% { transform: translateX(1px); } 100% { transform: translateX(-1px); }
+        }
+
+
+        /* ================= UI 및 게임 플레이 요소 ================= */
+        #top-ui { position: absolute; top: 15px; left: 0; width: 100%; text-align: center; z-index: 10; }
+        #boss-area { background: rgba(25, 10, 25, 0.85); padding: 10px; margin: 0 20px; border-radius: 12px; border: 2px solid #ff99cc; }
+        #boss-name { color: #ff99cc; font-weight: bold; font-size: 13px; margin-bottom: 5px; text-shadow: 0 0 5px #ff99cc;}
+        .hp-container { background: #222; height: 12px; border-radius: 6px; overflow: hidden; }
+        #boss-hp-bar { width: 100%; height: 100%; background: linear-gradient(90deg, #ff66b2, #ffb3d9); transition: width 0.05s linear; }
+        #score-board { margin-top: 8px; font-size: 15px; font-weight: bold; color: #ffd700; }
+
+        #rhythm-field { position: absolute; top: 180px; bottom: 90px; left: 30px; right: 30px; background: rgba(0, 0, 0, 0.5); border-left: 2px solid #ff99cc; border-right: 2px solid #ff99cc; z-index: 3; }
+        .lane-line { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 153, 204, 0.15); }
+        #judge-line { position: absolute; bottom: 100px; left: 30px; right: 30px; height: 6px; background: linear-gradient(90deg, #ff99cc, #ffd700, #ff99cc); box-shadow: 0 0 15px #ff99cc; z-index: 5; }
+
+        .note { position: absolute; width: 85px; height: 14px; background: linear-gradient(180deg, #ff99cc, #ff4da6); border-radius: 7px; box-shadow: 0 0 10px #ff99cc; transform: translateY(-20px); }
+
+        #button-area { position: absolute; bottom: 15px; left: 30px; right: 30px; height: 75px; display: flex; gap: 5px; z-index: 10; }
+        .lane-btn { flex: 1; background: rgba(255, 153, 204, 0.1); border: 2px solid rgba(255, 153, 204, 0.3); border-radius: 10px; color: #ff99cc; font-weight: bold; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .lane-btn:active { background: rgba(255, 153, 204, 0.4); color: #fff; box-shadow: 0 0 10px #ff99cc; }
+
+        #combo-container { position: absolute; top: 45%; left: 0; width: 100%; text-align: center; pointer-events: none; z-index: 6; }
+        #judge-text { font-size: 24px; font-weight: 900; font-style: italic; height: 32px; }
+        #combo-text { font-size: 30px; font-weight: bold; color: #fff; font-family: 'Impact', sans-serif; text-shadow: 0 0 8px rgba(0,0,0,0.8); height: 35px; }
+        
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20, 10, 20, 0.96); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; }
+        .overlay h2 { color: #ff99cc; margin-bottom: 5px; text-shadow: 0 0 10px #ff99cc; }
+        .overlay p { color: #ccc; font-size: 13px; text-align: center; margin: 10px 30px; line-height: 1.5;}
+        
+        .bgm-select-box { margin: 20px 0; background: #261220; padding: 12px; border-radius: 10px; border: 1px solid #ff99cc; width: 280px; }
+        .bgm-select-box label { display: block; font-size: 12px; color: #ff99cc; margin-bottom: 8px; font-weight: bold;}
+        .bgm-select-box select { width: 100%; background: #13040f; color: #fff; border: 1px solid #ff99cc; padding: 8px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .start-btn { background: #ff99cc; color: #fff; border: none; padding: 12px 40px; font-size: 16px; font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 5px 20px rgba(255,153,204,0.4); }
+    </style>
+</head>
+<body>
+
+<div id="game-wrapper">
+    <!-- 💖 [귀여운 버전] 댕댕이 인정욕구 몬스터 -->
+    <div id="boss-monster-container">
+        <div class="cute-ear ear-l"></div>
+        <div class="cute-ear ear-r"></div>
+        <div class="cute-body">
+            <div class="cute-eye eye-l"></div>
+            <div class="cute-eye eye-r"></div>
+            <div class="cute-blush blush-l"></div>
+            <div class="cute-blush blush-r"></div>
+            <div class="cute-mouth">ㅅ</div>
+            <div class="cute-tail">❤️</div>
+        </div>
+    </div>
+
+    <!-- 📦 [귀여운 버전] 완숙 망고 상자에 숨은 봇치 -->
+    <div id="bocchi-character">
+        <div id="bocchi-head-id" class="bocchi-head">
+            <div class="bocchi-eyes"></div>
+        </div>
+        <div class="mango-box">완숙 망고</div>
+    </div>
+
+    <!-- 시작 오버레이 -->
+    <div id="start-overlay" class="overlay">
+        <h2>승인의 저편으로 🎸</h2>
+        <p style="color: #ff99cc; font-weight: bold; font-size: 14px;">~ 쓰다듬어 달라고 보채는 중 ~</p>
+        <p><b>[S] [D] [K] [L] 키</b>를 리듬에 맞춰 눌러주세요!<br>멋진 기타 솔로로 몬스터의 승인욕구를 채워줍시다!</p>
+        
+        <div class="bgm-select-box">
+            <label>🎵 LIVE 연주 트랙 선택</label>
+            <select id="bgm-selector">
+                <option value="https://actions.google.com/sounds/v1/science_fiction/alien_computer_terminal.ogg">🎸 청춘 콤플렉스 (러블리 Ver.)</option>
+                <option value="https://actions.google.com/sounds/v1/science_fiction/pulsating_energy_core.ogg">🌌 별자리가 될 수 있다면 (큐트 Ver.)</option>
+            </select>
+        </div>
+        <button class="start-btn" onclick="startGame()">기타 연주하기! ✨</button>
+    </div>
+
+    <!-- 결과 오버레이 -->
+    <div id="end-overlay" class="overlay" style="display: none;">
+        <h2 id="end-title">STAGE CLEAR</h2>
+        <p id="end-desc"></p>
+        <button class="start-btn" onclick="location.reload()">방구석으로 귀환</button>
+    </div>
+
+    <!-- 상단 UI -->
+    <div id="top-ui">
+        <div id="boss-area">
+            <div id="boss-name">💖 몬스터: "나를 팔로우하고 머리를 쓰다듬어줘어!"</div>
+            <div class="hp-container">
+                <div id="boss-hp-bar"></div>
+            </div>
+        </div>
+        <div id="score-board">🎸 SCORE: <span id="score">0</span></div>
+    </div>
+
+    <!-- 리듬 필드 -->
+    <div id="rhythm-field">
+        <div class="lane-line" style="left: 25%;"></div>
+        <div class="lane-line" style="left: 50%;"></div>
+        <div class="lane-line" style="left: 75%;"></div>
+        <div id="notes-container"></div>
+    </div>
+
+    <div id="judge-line"></div>
+
+    <div id="combo-container">
+        <div id="judge-text"></div>
+        <div id="combo-text"></div>
+    </div>
+
+    <div id="button-area">
+        <button class="lane-btn" onmousedown="triggerHit(0)" ontouchstart="triggerHit(0)">S</button>
+        <button class="lane-btn" onmousedown="triggerHit(1)" ontouchstart="triggerHit(1)">D</button>
+        <button class="lane-btn" onmousedown="triggerHit(2)" ontouchstart="triggerHit(2)">K</button>
+        <button class="lane-btn" onmousedown="triggerHit(3)" ontouchstart="triggerHit(3)">L</button>
+    </div>
+</div>
+
+<script>
+    const FIELD_HEIGHT = 420; 
+    let NOTE_SPEED = 5; 
+    const LANE_WIDTH = 90; 
+
+    let bossMaxHp = 1500;
+    let bossHp = bossMaxHp;
+    let score = 0;
+    let combo = 0;
+    let gameActive = false;
+
+    let notes = [];
+    let spawnInterval;
+    let gameLoopInterval;
+    let audioContext;
+    let audioSource;
+
+    const PERFECT_RANGE = 22;
+    const GREAT_RANGE = 45;
+    const GOOD_RANGE = 65;
+
+    function startGame() {
+        document.getElementById('start-overlay').style.display = 'none';
+        gameActive = true;
+
+        const selectedTrackUrl = document.getElementById('bgm-selector').value;
+        playBgm(selectedTrackUrl);
+        
+        spawnInterval = setInterval(() => {
+            if(gameActive) spawnNote();
+        }, 500);
+
+        gameLoopInterval = setInterval(updateGame, 1000 / 60);
+    }
+
+    function playBgm(url) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        audioSource = audioContext.createBufferSource();
+        fetch(url).then(r => r.arrayBuffer()).then(d => audioContext.decodeAudioData(d)).then(b => {
+            audioSource.buffer = b; audioSource.loop = true; audioSource.connect(audioContext.destination); audioSource.start(0);
+        }).catch(e => console.log(e));
+    }
+
+    function spawnNote() {
+        const lane = Math.floor(Math.random() * 4);
+        const noteEl = document.createElement('div');
+        noteEl.className = 'note';
+        noteEl.style.left = (lane * LANE_WIDTH) + 'px';
+        document.getElementById('notes-container').appendChild(noteEl);
+        notes.push({ element: noteEl, lane: lane, y: 0 });
+    }
+
+    function updateGame() {
+        if (!gameActive) return;
+
+        for (let i = notes.length - 1; i >= 0; i--) {
+            let note = notes[i];
+            note.y += NOTE_SPEED;
+            note.element.style.transform = `translateY(${note.y}px)`;
+
+            if (note.y > FIELD_HEIGHT + GOOD_RANGE) {
+                showFeedback("관심 주기 실패 (MISS)", "#ff66b2");
+                combo = 0;
+                document.getElementById('combo-text').innerText = "";
+                
+                // [귀여운 기믹 연출] 
+                // 1. 노트를 놓치면 몬스터가 슬퍼서 좌우로 심하게 흔들림
+                document.getElementById('boss-monster-container').style.transform = "translateX(-50%) scale(0.9) rotate(-10deg)";
+                
+                // 2. 봇치는 부끄럽고 당황해서 완숙 망고 상자 속으로 쑥 숨어버림 (top 값 변경)
+                document.getElementById('bocchi-head-id').style.top = "35px";
+                
+                setTimeout(() => {
+                    document.getElementById('boss-monster-container').style.transform = "translateX(-50%) scale(1) rotate(0deg)";
+                    document.getElementById('bocchi-head-id').style.top = "5px";
+                }, 300);
+
+                note.element.remove();
+                notes.splice(i, 1);
+            }
+        }
+    }
+
+    function triggerHit(lane) {
+        if (!gameActive) return;
+        let targetNoteIndex = -1; let maxY = -1;
+        for (let i = 0; i < notes.length; i++) {
+            if (notes[i].lane === lane && notes[i].y > maxY) { maxY = notes[i].y; targetNoteIndex = i; }
+        }
+        if (targetNoteIndex !== -1) {
+            let note = notes[targetNoteIndex]; let diff = Math.abs(note.y - FIELD_HEIGHT);
+            
+            // 노트를 맞출 때마다 보스가 기뻐서 폴짝 뛰는 연출 추가
+            document.getElementById('boss-monster-container').style.transform = "translateX(-50%) translateY(-20px) scale(1.1)";
+            setTimeout(() => {
+                document.getElementById('boss-monster-container').style.transform = "translateX(-50%) translateY(0px) scale(1)";
+            }, 150);
+
+            if (diff <= PERFECT_RANGE) { processHit("💖 PERFECT", "#00ffff", 45, 30); removeNote(targetNoteIndex); }
+            else if (diff <= GREAT_RANGE) { processHit("✨ GREAT", "#ff3399", 25, 15); removeNote(targetNoteIndex); }
+            else if (diff <= GOOD_RANGE) { processHit("🎵 GOOD", "#ffd700", 10, 5); removeNote(targetNoteIndex); }
+        }
+    }
+
+    function removeNote(index) { notes[index].element.remove(); notes.splice(index, 1); }
+
+    function processHit(judge, color, dmg, pts) {
+        combo++; score += pts; bossHp -= dmg; if(bossHp < 0) bossHp = 0;
+        document.getElementById('score').innerText = score;
+        document.getElementById('boss-hp-bar').style.width = (bossHp / bossMaxHp * 100) + '%';
+        showFeedback(judge, color);
+        if(combo >= 2) document.getElementById('combo-text').innerText = combo + " COMBO";
+        if(bossHp <= 0) endGame(true);
+    }
+
+    function showFeedback(text, color) {
+        const jText = document.getElementById('judge-text'); jText.innerText = text; jText.style.color = color; jText.style.textShadow = `0 0 12px ${color}`;
+    }
+
+    function endGame(isWin) {
+        gameActive = false; clearInterval(spawnInterval); clearInterval(gameLoopInterval);
+        if(audioSource) { try { audioSource.stop(); } catch(e){} }
+        notes.forEach(n => n.element.remove()); notes = [];
+        
+        const endOverlay = document.getElementById('end-overlay');
+        if (isWin) {
+            document.getElementById('end-title').innerText = "승인 완벽 충족! 🥰";
+            document.getElementById('end-title').style.color = "#ff99cc";
+            document.getElementById('end-desc').innerHTML = `인정욕구 몬스터를 잔뜩 쓰다듬어 주었습니다!<br>행복해진 몬스터는 만족하며 돌아갔습니다.<br><br>최종 스코어: <b>${score} 점</b>`;
+        }
+        endOverlay.style.display = 'flex';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.repeat) return;
+        const key = e.key.toLowerCase();
+        if (key === 's') triggerHit(0); if (key === 'd') triggerHit(1); if (key === 'k') triggerHit(2); if (key === 'l') triggerHit(3);
+    });
+</script>
+</body>
+</html>
